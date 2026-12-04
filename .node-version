@@ -1,0 +1,102 @@
+20
+.gitignore
+# 빌드 결과물 (Cloudflare Pages가 매번 새로 만듭니다)
+dist/
+node_modules/
+
+# 비밀 정보는 절대 저장소에 올리지 않습니다
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+*secret*
+*token*
+
+# 운영체제/에디터 임시 파일
+.DS_Store
+Thumbs.db
+*.log
+.github/workflows/validate.yml
+name: validate
+
+# 아티클이 올라올 때마다(Pull Request) 자동으로 검사합니다.
+# 하나라도 실패하면 PR에 빨간 ✗ 표시가 뜨고, 승인(머지)해서는 안 됩니다.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 1. 자동화 로직 자체 테스트
+        run: npm test
+
+      - name: 2. 아티클 검증 (필수 항목·FAQ·금지 표현·중복·링크·이미지)
+        run: npm run check
+
+      - name: 3. 빌드 시험 (dist 생성 가능 여부)
+        run: npm run build
+
+      - name: 4. article/ 브랜치는 글·이미지 파일만 수정했는지 확인
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'article/')
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          bad=$(git diff --name-only "origin/${BASE_REF}...HEAD" | grep -Ev '^(content/articles/[a-z0-9_-]+\.md|images/[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp|svg))$' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::article/ 브랜치에서는 content/articles/*.md 와 images/ 파일만 추가·수정할 수 있습니다. 허용되지 않은 파일:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "허용된 파일만 변경됨"
+
+      - name: 5. 비밀 키 노출 검사
+        run: |
+          if grep -rIEn '(ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9]{32,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|CLOUDFLARE_API_TOKEN *[:=] *[A-Za-z0-9_-]{20,})' --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=dist . ; then
+            echo "::error::비밀 키로 보이는 문자열이 있습니다. 즉시 제거하고 해당 키를 재발급하세요."
+            exit 1
+          fi
+          echo "비밀 키 패턴 없음"
+.github/workflows/daily-rebuild.yml
+name: daily-rebuild
+
+# (선택 기능) 매일 새벽 00:10(KST)에 Cloudflare Pages를 다시 빌드시킵니다.
+# 용도: 발행일(date)을 미래로 적어 둔 "예약 글"이 해당 날짜가 되면 자동으로 공개되게 합니다.
+# 설정: GitHub 저장소 Settings → Secrets and variables → Actions 에
+#       CF_PAGES_DEPLOY_HOOK 이름으로 Cloudflare Pages의 Deploy Hook 주소를 등록해야 동작합니다.
+#       등록하지 않으면 아무 일도 하지 않고 정상 종료됩니다.
+on:
+  schedule:
+    - cron: '10 15 * * *'   # UTC 15:10 = 한국 시간 00:10
+  workflow_dispatch:         # Actions 탭에서 수동 실행도 가능
+
+permissions: {}
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cloudflare Pages 재빌드 요청
+        env:
+          HOOK: ${{ secrets.CF_PAGES_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "CF_PAGES_DEPLOY_HOOK 이 등록되지 않아 건너뜁니다."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK"
+          echo "재빌드 요청 완료"
