@@ -1,0 +1,17 @@
+# 빌드 결과물 (Cloudflare Pages가 매번 새로 만듭니다)
+dist/
+node_modules/
+
+# 비밀 정보는 절대 저장소에 올리지 않습니다
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+*secret*
+*token*
+
+# 운영체제/에디터 임시 파일
+.DS_Store
+Thumbs.db
+*.log
