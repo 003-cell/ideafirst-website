@@ -1,0 +1,13 @@
+{
+  "name": "ideafirst-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "아이디어퍼스트 공식 홈페이지 (정적 사이트 + 아티클 자동 발행)",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node scripts/selftest.mjs",
+    "check": "node scripts/build.mjs --check",
+    "build": "node scripts/build.mjs"
+  }
+}

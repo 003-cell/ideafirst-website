@@ -1,0 +1,13 @@
+/* Language switcher (top right) — shared by all pages */
+.navr{display:flex;align-items:center;gap:12px}
+.lang{position:relative;font-family:"Jost",system-ui,sans-serif;font-size:13px}
+.lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid var(--line,#dcdcd8);background:var(--paper,#fff);color:var(--ink,#000);font-weight:500;letter-spacing:.08em;line-height:1}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary:hover,.lang[open] summary{border-color:var(--ink,#000)}
+.lang svg{width:16px;height:16px;flex:none}
+.lang ul{position:absolute;right:0;top:calc(100% + 6px);min-width:170px;list-style:none;margin:0;padding:6px 0;background:var(--paper,#fff);border:2px solid var(--ink,#000);z-index:50}
+.lang li{margin:0;padding:0}
+.lang a{display:block;padding:10px 16px;text-decoration:none;color:var(--ink,#000);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans KR","Noto Sans SC","Noto Sans JP",sans-serif;font-size:14px;line-height:1.4}
+.lang a:hover,.lang a[aria-current="true"]{background:var(--mist,#f0f0ee)}
+.lang a[aria-current="true"]{font-weight:700}
+@media(max-width:480px){.navr{gap:8px}.lang summary{padding:9px 9px}.lang summary .cur{display:inline}}

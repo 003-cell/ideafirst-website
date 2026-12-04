@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# AI search / answer-engine crawlers explicitly welcome
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://www.ideafirst.co.kr/sitemap.xml

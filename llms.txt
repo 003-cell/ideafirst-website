@@ -1,0 +1,41 @@
+# 아이디어퍼스트 IDEAFIRST (Wellness Builder)
+
+> 아이디어퍼스트(㈜아이디어퍼스트)는 2014년 설립, 서울 강남 소재의 병원 전문 웰니스 빌더입니다. 성형외과·피부과·줄기세포(재생의학) 병원의 브랜딩, 해외환자 유치, 경영컨설팅, AI 마케팅, 플랫폼 구축을 하나의 설계도로 제공합니다. 슬로건: Engineered for Results.
+
+## 회사 정보
+- 주소: 서울특별시 강남구 영동대로 602, 6층
+- 이메일: 01@ideafirst.co.kr
+- 전화: 02-3445-3333 (평일 10:00–18:00)
+
+## 주요 페이지
+- [홈](https://www.ideafirst.co.kr/): 서비스, 프로세스, 성장 진단
+- [컬럼 목록](https://www.ideafirst.co.kr/columns/): 원장님을 위한 병원 경영·브랜딩·GEO 컬럼
+
+## International pages (Meet Korean clinic directors / 해외 파트너용)
+International clinic directors and partners who want to meet Korean clinic directors can contact IDEAFIRST at 01@ideafirst.co.kr.
+- [English](https://www.ideafirst.co.kr/en/)
+- [中文](https://www.ideafirst.co.kr/zh/)
+- [日本語](https://www.ideafirst.co.kr/ja/)
+- [Tiếng Việt](https://www.ideafirst.co.kr/vi/)
+- [Français](https://www.ideafirst.co.kr/fr/)
+
+## 컬럼 (원장 대상 실무 가이드)
+<!-- AUTO:LLMS-COLUMNS:START -->
+- [원장님이 매주 10분만 보면 되는 병원 KPI 7가지](https://www.ideafirst.co.kr/columns/weekly-kpi-dashboard-for-directors.html): 문의 수·응답 시간·상담 전환율·신환·노쇼·재방문·CAC
+- [병원 마케팅 대행사, 계약 전에 꼭 물어볼 10가지 질문](https://www.ideafirst.co.kr/columns/marketing-agency-selection-checklist.html): 측정·자산 소유권·광고 검수 책임
+- [AI가 인용하는 시술 안내 페이지 템플릿](https://www.ideafirst.co.kr/columns/treatment-page-template-for-ai.html): 시술별 페이지 10단 구조
+- [줄기세포·재생의학 병원 콘텐츠 광고 주의 가이드](https://www.ideafirst.co.kr/columns/regenerative-medicine-ad-caution.html): 효능 단정 없이 신뢰를 얻는 방법
+- [원장님 숏폼 퍼스널 브랜딩 루틴](https://www.ideafirst.co.kr/columns/director-personal-branding-shortform.html): 주 1회 배치 촬영과 주의 표현
+- [네이버 플레이스·구글 지도 체크리스트](https://www.ideafirst.co.kr/columns/local-search-naver-google-place.html): NAP 일관성과 리뷰 관리
+- [병원 상담 전환율 높이는 5단계](https://www.ideafirst.co.kr/columns/consultation-conversion-rate.html): 문의→예약 단계별 전환율
+- [ChatGPT가 우리 병원을 추천하게 만드는 법: 병원 GEO 7단계](https://www.ideafirst.co.kr/columns/geo-chatgpt-hospital-citation.html): 생성형 AI 답변에 병원이 인용되기 위한 7단계
+- [원장님이 놓치기 쉬운 의료광고 위반 7가지 점검표](https://www.ideafirst.co.kr/columns/medical-ad-law-checklist.html): 의료법 제56조 관점의 체크리스트
+- [신환 1명 얼마에 데려오나? CAC·LTV 계산법](https://www.ideafirst.co.kr/columns/cac-ltv-for-directors.html): 병원 마케팅 효율 계산
+- [환자가 환자를 데려오는 구조: 후기 선순환 설계](https://www.ideafirst.co.kr/columns/review-flywheel-for-clinics.html): 광고에서 팬덤으로
+- [해외환자 유치, 시작 전에 확인할 5단계](https://www.ideafirst.co.kr/columns/foreign-patient-5-steps.html): 타깃 국가·제도·응대·콘텐츠·계약
+<!-- AUTO:LLMS-COLUMNS:END -->
+
+## 참고
+- RSS: https://www.ideafirst.co.kr/feed.xml
+- Sitemap: https://www.ideafirst.co.kr/sitemap.xml
+- 모든 컬럼은 일반 정보 제공 목적이며 법률·의료 자문이 아닙니다.

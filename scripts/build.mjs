@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+// 빌드 스크립트: content/articles/*.md  →  dist/ (Cloudflare Pages가 배포하는 폴더)
+//   node scripts/build.mjs           검증 + dist/ 생성
+//   node scripts/build.mjs --check   검증만 (파일 생성 없음)
+// 외부 패키지가 없어 `npm install` 이 필요 없습니다. Node 20 이상.
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, rmSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { planSite } from './pipeline.mjs';
+import { stripMarkers } from './lib/render.mjs';
+import { findBrokenLinks } from './lib/links.mjs';
+import { todayKst, isValidDate } from './lib/util.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const DIST = join(ROOT, 'dist');
+const CHECK_ONLY = process.argv.includes('--check');
+
+// dist(실제 홈페이지)에 넣지 않는 것들: 개발용 파일, 문서, 원본 글
+const EXCLUDE_TOP = new Set([
+  'scripts', 'tests', 'content', 'docs', 'dist', 'node_modules', '.git', '.github',
+  'AGENTS.md', 'README.md', 'package.json', 'package-lock.json', 'site.config.json', 'wrangler.toml'
+]);
+const TEXT_EXT = /\.(html|xml|txt)$/;
+
+const read = (p) => readFileSync(join(ROOT, p), 'utf8');
+
+function walk(dir, base = '') {
+  const out = [];
+  for (const name of readdirSync(join(dir, base))) {
+    if (name.startsWith('.')) continue; // 숨김 파일 제외
+    const rel = base ? `${base}/${name}` : name;
+    if (!base && EXCLUDE_TOP.has(name)) continue;
+    const st = statSync(join(dir, rel));
+    if (st.isDirectory()) out.push(...walk(dir, rel));
+    else out.push(rel);
+  }
+  return out;
+}
+
+function fail(errors) {
+  console.error('\n❌ 검증 실패 — 아래 문제를 고친 뒤 다시 올려 주세요.\n');
+  errors.forEach((e, i) => console.error(`  ${i + 1}. ${e}`));
+  console.error('');
+  process.exit(1);
+}
+
+const config = JSON.parse(read('site.config.json'));
+const legacy = JSON.parse(read('content/legacy.json'));
+const today = process.env.BUILD_DATE || todayKst();
+if (!isValidDate(today)) fail([`BUILD_DATE "${today}" 형식이 올바르지 않습니다 (YYYY-MM-DD).`]);
+
+const artDir = join(ROOT, 'content/articles');
+const articleFiles = [];
+const preErrors = [];
+if (existsSync(artDir)) {
+  for (const name of readdirSync(artDir)) {
+    if (name.startsWith('.') || name.startsWith('_') || name.toLowerCase() === 'readme.md') continue;
+    if (!name.endsWith('.md')) { preErrors.push(`content/articles/${name}: 아티클은 .md 파일이어야 합니다.`); continue; }
+    articleFiles.push({ name, text: readFileSync(join(artDir, name), 'utf8') });
+  }
+}
+
+const publicFiles = walk(ROOT);
+const siteFiles = new Set(publicFiles);
+
+const plan = planSite({
+  config, legacy, articleFiles, today, siteFiles,
+  sources: { home: read('index.html'), list: read('columns/index.html'), sitemap: read('sitemap.xml'), feed: read('feed.xml'), llms: read('llms.txt') }
+});
+plan.errors.unshift(...preErrors);
+
+console.log(`\n📅 기준일(KST): ${today}`);
+console.log(`📰 전체 컬럼 ${plan.entries.length}편 (기존 ${legacy.length}편 + 신규 발행 ${plan.published.length}편)`);
+if (plan.published.length) console.log(`   신규 발행: ${plan.published.join(', ')}`);
+if (plan.scheduled.length) console.log(`   예약(아직 비공개): ${plan.scheduled.join(', ')}`);
+if (plan.drafts.length) console.log(`   초안(비공개): ${plan.drafts.join(', ')}`);
+if (plan.warnings.length) { console.log('\n⚠️  권장 사항(배포는 가능):'); plan.warnings.forEach((w) => console.log(`  - ${w}`)); }
+if (plan.errors.length) fail(plan.errors);
+
+// ---- dist 생성 ----
+const dist = new Map(); // 경로 -> 내용(문자열) 또는 null(그대로 복사)
+for (const f of publicFiles) dist.set(f, null);
+for (const [p, c] of Object.entries(plan.outputs)) dist.set(p, c);
+for (const [p, c] of Object.entries(plan.pages)) dist.set(p, c);
+
+const stripExt = config.stripHtmlExtension
+  ? (s) => s.replace(/(\/columns\/(?!index\.html)[a-z0-9-]+)\.html\b/g, '$1') // Cloudflare Pages는 .html 주소를 확장자 없는 주소로 보내므로 정본 주소도 맞춘다
+  : (s) => s;
+
+const finalText = new Map();
+for (const [p, c] of dist) {
+  if (!TEXT_EXT.test(p)) continue;
+  if (p.startsWith('naver') && p.endsWith('.html')) continue; // 검색엔진 인증 파일은 원본 그대로
+  const src = c === null ? read(p) : c;
+  finalText.set(p, stripExt(stripMarkers(src)));
+}
+
+// 전체 사이트 링크 검사(최종 결과물 기준)
+const linkErrors = [];
+const finalSet = new Set(dist.keys());
+for (const [p, t] of finalText) {
+  if (!p.endsWith('.html')) continue;
+  for (const b of findBrokenLinks(p, t, finalSet, config.siteUrl)) linkErrors.push(`깨진 링크: ${p} 안의 "${b}"`);
+}
+if (linkErrors.length) fail(linkErrors);
+
+if (CHECK_ONLY) { console.log('\n✅ 검증 통과 (--check: 파일은 만들지 않았습니다)\n'); process.exit(0); }
+
+rmSync(DIST, { recursive: true, force: true });
+mkdirSync(DIST, { recursive: true });
+for (const [p, c] of dist) {
+  const to = join(DIST, p);
+  mkdirSync(dirname(to), { recursive: true });
+  if (finalText.has(p)) writeFileSync(to, finalText.get(p), 'utf8');
+  else if (c === null) writeFileSync(to, readFileSync(join(ROOT, p)));
+  else writeFileSync(to, c, 'utf8');
+}
+console.log(`\n✅ 빌드 완료: dist/ 에 ${dist.size}개 파일 생성\n`);

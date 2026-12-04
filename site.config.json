@@ -1,0 +1,46 @@
+{
+  "siteUrl": "https://www.ideafirst.co.kr",
+  "siteName": "아이디어퍼스트 IDEAFIRST",
+  "publisherName": "㈜아이디어퍼스트 IDEAFIRST",
+  "defaultAuthor": "아이디어퍼스트 컬럼 편집팀",
+  "productionBranch": "main",
+  "urlStyle": "html",
+  "stripHtmlExtension": true,
+  "homeLatestCount": 5,
+  "relatedCount": 2,
+  "maxFeedItems": 50,
+  "intlLastmod": "2026-11-28",
+  "languages": [
+    { "code": "ko", "path": "/" },
+    { "code": "en", "path": "/en/" },
+    { "code": "zh", "path": "/zh/" },
+    { "code": "ja", "path": "/ja/" },
+    { "code": "vi", "path": "/vi/" },
+    { "code": "fr", "path": "/fr/" }
+  ],
+  "xDefaultPath": "/en/",
+  "feed": {
+    "title": "아이디어퍼스트 원장 컬럼",
+    "description": "병원 경영·브랜딩·의료광고·해외환자·AI 검색(GEO) 컬럼"
+  },
+  "categories": {
+    "management": { "ko": "병원 경영", "en": "MANAGEMENT" },
+    "brand": { "ko": "병원 브랜딩", "en": "BRANDING" },
+    "compliance": { "ko": "컴플라이언스", "en": "COMPLIANCE" },
+    "geo": { "ko": "AI 검색 · GEO", "en": "AI SEARCH" },
+    "local": { "ko": "지역 검색", "en": "LOCAL SEARCH" },
+    "overseas": { "ko": "해외환자", "en": "GLOBAL PATIENTS" }
+  },
+  "defaultDisclaimer": "본 컬럼은 일반 정보 제공 목적이며 특정 성과를 보장하지 않습니다. 의료법·제도 관련 내용은 게시 시점 기준이므로 실제 적용 전 최신 법령과 전문가 검토를 거치세요. 작성일 {date} 기준.",
+  "defaultCta": {
+    "title": "우리 병원 상황에 맞춰 같이 설계해 드립니다",
+    "text": "첫 상담에서 현재 위치를 숫자로 정리합니다.",
+    "button": "3분 성장 진단 시작",
+    "href": "/#diagnosis"
+  },
+  "bannedTerms": [
+    "최고", "최상", "최초", "유일", "1위", "100%", "완치", "완벽",
+    "부작용 없", "부작용이 없", "무통증", "보장", "기적", "특효",
+    "확실한 효과", "반드시 낫"
+  ]
+}

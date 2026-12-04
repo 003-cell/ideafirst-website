@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.ideafirst.co.kr/</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.ideafirst.co.kr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ideafirst.co.kr/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.ideafirst.co.kr/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.ideafirst.co.kr/ja/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.ideafirst.co.kr/vi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ideafirst.co.kr/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ideafirst.co.kr/en/"/>
+  </url>
+  <url>
+    <loc>https://www.ideafirst.co.kr/en/</loc><lastmod>2026-11-28</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.ideafirst.co.kr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ideafirst.co.kr/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.ideafirst.co.kr/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.ideafirst.co.kr/ja/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.ideafirst.co.kr/vi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ideafirst.co.kr/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ideafirst.co.kr/en/"/>
+  </url>
+  <url>
+    <loc>https://www.ideafirst.co.kr/zh/</loc><lastmod>2026-11-28</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.ideafirst.co.kr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ideafirst.co.kr/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.ideafirst.co.kr/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.ideafirst.co.kr/ja/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.ideafirst.co.kr/vi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ideafirst.co.kr/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ideafirst.co.kr/en/"/>
+  </url>
+  <url>
+    <loc>https://www.ideafirst.co.kr/ja/</loc><lastmod>2026-11-28</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.ideafirst.co.kr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ideafirst.co.kr/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.ideafirst.co.kr/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.ideafirst.co.kr/ja/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.ideafirst.co.kr/vi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ideafirst.co.kr/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ideafirst.co.kr/en/"/>
+  </url>
+  <url>
+    <loc>https://www.ideafirst.co.kr/vi/</loc><lastmod>2026-11-28</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.ideafirst.co.kr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ideafirst.co.kr/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.ideafirst.co.kr/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.ideafirst.co.kr/ja/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.ideafirst.co.kr/vi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ideafirst.co.kr/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ideafirst.co.kr/en/"/>
+  </url>
+  <url>
+    <loc>https://www.ideafirst.co.kr/fr/</loc><lastmod>2026-11-28</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.ideafirst.co.kr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ideafirst.co.kr/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.ideafirst.co.kr/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.ideafirst.co.kr/ja/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.ideafirst.co.kr/vi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ideafirst.co.kr/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ideafirst.co.kr/en/"/>
+  </url>
+<!-- AUTO:COLUMN-URLS:START -->
+  <url><loc>https://www.ideafirst.co.kr/columns/</loc><lastmod>2026-11-30</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.ideafirst.co.kr/columns/weekly-kpi-dashboard-for-directors.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.ideafirst.co.kr/columns/marketing-agency-selection-checklist.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.ideafirst.co.kr/columns/treatment-page-template-for-ai.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.ideafirst.co.kr/columns/regenerative-medicine-ad-caution.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.ideafirst.co.kr/columns/director-personal-branding-shortform.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.ideafirst.co.kr/columns/local-search-naver-google-place.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.ideafirst.co.kr/columns/consultation-conversion-rate.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.ideafirst.co.kr/columns/geo-chatgpt-hospital-citation.html</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.ideafirst.co.kr/columns/medical-ad-law-checklist.html</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.ideafirst.co.kr/columns/cac-ltv-for-directors.html</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.ideafirst.co.kr/columns/review-flywheel-for-clinics.html</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.ideafirst.co.kr/columns/foreign-patient-5-steps.html</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+<!-- AUTO:COLUMN-URLS:END -->
+</urlset>
