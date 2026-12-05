@@ -1,5 +1,13 @@
+# Cloudflare Workers(Git 연결) 배포 설정.
+# 이 파일은 빌드 시 dist/ 에 복사되지 않습니다(scripts/build.mjs 제외 목록에 포함).
 name = "ideafirst-website"
 compatibility_date = "2026-12-01"
 
+# 정식 주소(www.ideafirst.co.kr)만 공개합니다.
+# workers.dev 임시 주소를 켜 두면 같은 내용의 사이트가 두 곳에 생겨 검색엔진이 중복으로 봅니다.
+workers_dev = false
+preview_urls = false
+
 [assets]
 directory = "./dist"
+not_found_handling = "404-page"

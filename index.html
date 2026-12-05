@@ -253,7 +253,7 @@ footer small{color:var(--stone);font-size:12px;line-height:1.8;display:block}
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://www.ideafirst.co.kr/#org","name":"㈜아이디어퍼스트 IDEAFIRST","alternateName":["아이디어퍼스트","IDEAFIRST"],"url":"https://www.ideafirst.co.kr/","foundingDate":"2014","slogan":"Engineered for Results","description":"성형외과·피부과·줄기세포 병원의 브랜딩, 해외환자 유치, 경영컨설팅, AI 마케팅, 플랫폼 구축을 제공하는 병원 전문 웰니스 빌더","email":"01@ideafirst.co.kr","telephone":"+82-2-3445-3333","address":{"@type":"PostalAddress","streetAddress":"영동대로 602, 6층","addressLocality":"강남구","addressRegion":"서울특별시","addressCountry":"KR"}},
+{"@type":"Organization","@id":"https://www.ideafirst.co.kr/#org","name":"㈜아이디어퍼스트 IDEAFIRST","alternateName":["아이디어퍼스트","IDEAFIRST"],"url":"https://www.ideafirst.co.kr/","logo":"https://www.ideafirst.co.kr/og-image.png","image":"https://www.ideafirst.co.kr/og-image.png","foundingDate":"2014","slogan":"Engineered for Results","areaServed":"KR","knowsAbout":["병원 브랜딩","해외환자 유치","의료관광","병원 경영컨설팅","AI 검색 최적화(GEO)","병원 마케팅"],"description":"성형외과·피부과·줄기세포 병원의 브랜딩, 해외환자 유치, 경영컨설팅, AI 마케팅, 플랫폼 구축을 제공하는 병원 전문 웰니스 빌더","email":"01@ideafirst.co.kr","telephone":"+82-2-3445-3333","address":{"@type":"PostalAddress","streetAddress":"영동대로 602, 6층","addressLocality":"강남구","addressRegion":"서울특별시","addressCountry":"KR"}},
 {"@type":"WebSite","name":"아이디어퍼스트 IDEAFIRST","url":"https://www.ideafirst.co.kr/","inLanguage":"ko-KR","publisher":{"@id":"https://www.ideafirst.co.kr/#org"}}
 ]}
 </script>
@@ -462,7 +462,7 @@ footer small{color:var(--stone);font-size:12px;line-height:1.8;display:block}
             <label>연락처<input name="phone" type="tel" required placeholder="010-0000-0000"></label>
             <label class="full">이메일<input name="email" type="email" placeholder="선택"></label>
           </div>
-          <label class="agree"><input type="checkbox" name="agree" required><span>상담 목적으로 병원명·성함·연락처를 수집·이용하는 데 동의합니다. 상담 종료 후 파기하며, 제3자에게 제공하지 않습니다.</span></label>
+          <label class="agree"><input type="checkbox" name="agree" required><span>상담 목적으로 병원명·성함·연락처·이메일을 수집·이용하는 데 동의합니다. 신청 내용은 외부 양식 전송 서비스(FormSubmit)를 거쳐 아이디어퍼스트 메일로 전달되며, 상담 종료 후 파기하고 제3자에게 제공하지 않습니다.</span></label>
           <div class="submit">
             <button class="cta" type="submit" id="leadBtn">상담 신청 보내기</button>
             <span class="msg" id="leadMsg" role="status" aria-live="polite"></span>
@@ -657,7 +657,7 @@ $("saveCard").onclick=function(){
   },"image/png");
 };
 if(navigator.share&&navigator.canShare){$("shareCard").hidden=false;$("shareCard").onclick=function(){$("card").toBlob(function(blob){var f=new File([blob],"growth-diagnosis.png",{type:"image/png"});if(navigator.canShare({files:[f]}))navigator.share({files:[f],title:"우리 병원 성장 진단",text:"아이디어퍼스트 3분 성장 진단 결과"}).catch(function(){})},"image/png")}}
-var LEAD_ENDPOINT="https://lead.ideafirst.co.kr/diagnosis";
+var LEAD_ENDPOINT="https://formsubmit.co/ajax/01@ideafirst.co.kr";
 $("leadForm").onsubmit=function(e){
   e.preventDefault();var f=e.target,msg=$("leadMsg"),btn=$("leadBtn");
   if(!f.checkValidity()){msg.className="msg";msg.textContent="필수 항목을 확인해 주세요.";f.reportValidity();return}
@@ -669,8 +669,14 @@ $("leadForm").onsubmit=function(e){
     msg.textContent="메일 앱으로 신청서를 열었습니다. 전송 버튼을 눌러 주세요.";btn.disabled=false;
   };
   if(!/^https?:/.test(LEAD_ENDPOINT)){fallback();return}
-  fetch(LEAD_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
-   .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){msg.className="msg ok";msg.textContent="접수되었습니다. 영업일 1일 내 연락드리겠습니다.";f.reset();window.dataLayer.push({event:"lead_submit",diag_score:payload.total});btn.disabled=false})
+  var na=function(v){return v===undefined||v===null||v===""?"-":v};
+  var mail={_subject:"[설계 상담] "+payload.hospital+(payload.total!==undefined?" · 진단 "+payload.total+"점":""),_template:"table",_captcha:"false",_replyto:payload.email,
+    "병원명":payload.hospital,"진료과":payload.dept,"성함":payload.name,"연락처":payload.phone,"이메일":na(payload.email),
+    "진단 총점":na(payload.total),"성장 단계":na(payload.stage),"브랜드":na(payload.brand),"환자":na(payload.patient),"매출":na(payload.growth),"플랫폼":na(payload.platform),
+    "가장 약한 기둥":na(payload.weak),"추천":na(payload.rec),"신청 페이지":payload.source};
+  if(!payload.email)delete mail._replyto;
+  fetch(LEAD_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(mail)})
+   .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(res){if(!res||String(res.success)!=="true")throw 0;msg.className="msg ok";msg.textContent="접수되었습니다. 영업일 1일 내 연락드리겠습니다.";f.reset();btn.disabled=false;try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"lead_submit",diag_score:payload.total})}catch(_){}})
    .catch(fallback);
 };
 $("back").onclick=function(){if(i>0){i--;render()}};

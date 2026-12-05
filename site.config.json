@@ -9,6 +9,7 @@
   "homeLatestCount": 5,
   "relatedCount": 2,
   "maxFeedItems": 50,
+  "defaultOgImage": "/og-image.png",
   "intlLastmod": "2026-11-28",
   "languages": [
     { "code": "ko", "path": "/" },

@@ -87,12 +87,23 @@ const stripExt = config.stripHtmlExtension
   ? (s) => s.replace(/(\/columns\/(?!index\.html)[a-z0-9-]+)\.html\b/g, '$1') // Cloudflare Pages는 .html 주소를 확장자 없는 주소로 보내므로 정본 주소도 맞춘다
   : (s) => s;
 
+// 대표 이미지가 없는 페이지에 기본 공유 이미지(og:image)를 넣는다.
+// 카카오톡·네이버·슬랙·SNS 공유 미리보기와 검색 결과 썸네일에 쓰인다.
+const OG_DEFAULT = config.defaultOgImage ? `${config.siteUrl}${config.defaultOgImage}` : '';
+function withDefaultOgImage(path, html) {
+  if (!OG_DEFAULT || !path.endsWith('.html') || html.includes('property="og:image"') || !html.includes('property="og:url"')) return html;
+  const tags = `<meta property="og:image" content="${OG_DEFAULT}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:image" content="${OG_DEFAULT}">\n`;
+  return html
+    .replace(/<meta name="twitter:card" content="summary">/, '<meta name="twitter:card" content="summary_large_image">')
+    .replace(/(<meta property="og:url"[^>]*>\n?)/, `$1${tags}`);
+}
+
 const finalText = new Map();
 for (const [p, c] of dist) {
   if (!TEXT_EXT.test(p)) continue;
   if (p.startsWith('naver') && p.endsWith('.html')) continue; // 검색엔진 인증 파일은 원본 그대로
   const src = c === null ? read(p) : c;
-  finalText.set(p, stripExt(stripMarkers(src)));
+  finalText.set(p, withDefaultOgImage(p, stripExt(stripMarkers(src))));
 }
 
 // 전체 사이트 링크 검사(최종 결과물 기준)
