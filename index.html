@@ -154,6 +154,11 @@ a{color:inherit;text-decoration:none}
 .card-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
 .card-actions button{cursor:pointer;font:inherit}
 .lead{margin-top:36px;padding:clamp(22px,3vw,32px);background:var(--paper);border:2px solid var(--ink)}
+.lead{scroll-margin-top:calc(88px + env(safe-area-inset-top,0px))}
+.lead:focus-within{border-color:var(--clay)}
+.lead .diag-note{margin-top:10px;font-weight:500;color:var(--clay)}
+.contact .lead p{max-width:none}
+.lead label.agree{flex-direction:row}
 .lead h4{font-size:19px;font-weight:700}
 .lead p{margin-top:6px;font-size:14px;color:var(--graphite);font-weight:300;word-break:keep-all}
 .lead .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
@@ -451,24 +456,6 @@ footer small{color:var(--stone);font-size:12px;line-height:1.8;display:block}
           </div>
         </div>
       </div>
-      <div class="lead full" id="lead" style="grid-column:1/-1">
-        <h4>이 결과로 설계 상담을 신청합니다</h4>
-        <p>영업일 기준 1일 내에 담당 파트너가 연락드립니다. 첫 상담에서 진단 결과를 바탕으로 베이직·프리미엄·혁신안 세 가지 방향을 제안드립니다.</p>
-        <form id="leadForm" novalidate>
-          <div class="grid">
-            <label>병원명<input name="hospital" required placeholder="○○성형외과"></label>
-            <label>진료과<select name="dept" required><option value="">선택</option><option>성형외과</option><option>피부과</option><option>줄기세포·재생의료</option><option>내과·가정의학과</option><option>치과</option><option>한의원</option><option>개원 예정</option><option>기타</option></select></label>
-            <label>성함<input name="name" required placeholder="홍길동 원장"></label>
-            <label>연락처<input name="phone" type="tel" required placeholder="010-0000-0000"></label>
-            <label class="full">이메일<input name="email" type="email" placeholder="선택"></label>
-          </div>
-          <label class="agree"><input type="checkbox" name="agree" required><span>상담 목적으로 병원명·성함·연락처·이메일을 수집·이용하는 데 동의합니다. 신청 내용은 외부 양식 전송 서비스(FormSubmit)를 거쳐 아이디어퍼스트 메일로 전달되며, 상담 종료 후 파기하고 제3자에게 제공하지 않습니다.</span></label>
-          <div class="submit">
-            <button class="cta" type="submit" id="leadBtn">상담 신청 보내기</button>
-            <span class="msg" id="leadMsg" role="status" aria-live="polite"></span>
-          </div>
-        </form>
-      </div>
     </div>
   </div>
 </section>
@@ -557,7 +544,7 @@ footer small{color:var(--stone);font-size:12px;line-height:1.8;display:block}
       <h2 class="ko-h">설계 상담부터<br>시작하세요.</h2>
       <p>첫 상담에서 병원의 현재 위치를 숫자로 진단하고, 베이직·프리미엄·혁신안 세 가지 방향을 제안드립니다.</p>
       <div class="actions">
-        <a class="cta" href="mailto:01@ideafirst.co.kr?subject=%5B%EC%84%A4%EA%B3%84%20%EC%83%81%EB%8B%B4%5D%20%EB%B3%91%EC%9B%90%EB%AA%85%20%2F%20%EC%A7%84%EB%A3%8C%EA%B3%BC">이메일로 상담 신청</a>
+        <a class="cta" id="toLead" href="#lead">상담 신청서 작성</a>
         <a class="ghost" href="tel:+82-2-3445-3333">전화 문의</a>
       </div>
     </div>
@@ -568,6 +555,25 @@ footer small{color:var(--stone);font-size:12px;line-height:1.8;display:block}
       <li><span class="k">TEL</span><span class="v">02-3445-3333</span></li>
       <li><span class="k">HOURS</span><span class="v">평일 10:00 – 18:00</span></li>
     </ul>
+    <div class="lead full" id="lead" style="grid-column:1/-1">
+      <h4>설계 상담 신청</h4>
+      <p>영업일 기준 1일 내에 담당 파트너가 연락드립니다. 첫 상담에서 베이직·프리미엄·혁신안 세 가지 방향을 제안드립니다.</p>
+      <p class="diag-note" id="leadDiag" hidden></p>
+      <form id="leadForm" novalidate>
+        <div class="grid">
+          <label>병원명<input name="hospital" required placeholder="○○성형외과"></label>
+          <label>진료과<select name="dept" required><option value="">선택</option><option>성형외과</option><option>피부과</option><option>줄기세포·재생의료</option><option>내과·가정의학과</option><option>치과</option><option>한의원</option><option>개원 예정</option><option>기타</option></select></label>
+          <label>성함<input name="name" required placeholder="홍길동 원장"></label>
+          <label>연락처<input name="phone" type="tel" required placeholder="010-0000-0000"></label>
+          <label class="full">이메일<input name="email" type="email" placeholder="선택"></label>
+        </div>
+        <label class="agree"><input type="checkbox" name="agree" required><span>상담 목적으로 병원명·성함·연락처·이메일을 수집·이용하는 데 동의합니다. 신청 내용은 외부 양식 전송 서비스(FormSubmit)를 거쳐 아이디어퍼스트 메일로 전달되며, 상담 종료 후 파기하고 제3자에게 제공하지 않습니다.</span></label>
+        <div class="submit">
+          <button class="cta" type="submit" id="leadBtn">상담 신청 보내기</button>
+          <span class="msg" id="leadMsg" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -616,8 +622,7 @@ function result(){
   var weak=Object.keys(ps).sort(function(u,v){return ps[u]/pm[u]-ps[v]/pm[v]})[0];
   var ul=$("bars");ul.innerHTML="";
   Object.keys(ps).forEach(function(k){var li=document.createElement("li");if(k===weak)li.className="weak";li.innerHTML='<div class="row"><span>'+P[k]+'</span><em>'+ps[k]+' / '+pm[k]+'</em></div><div class="track"><div class="fill"></div></div>';ul.appendChild(li);setTimeout(function(){li.querySelector(".fill").style.width=Math.round(ps[k]/pm[k]*100)+"%"},50)});
-  var body="[3분 성장 진단 결과]%0A총점: "+tot+"/30 ("+g+")%0A"+Object.keys(ps).map(function(k){return P[k]+": "+ps[k]+"/"+pm[k]}).join("%0A")+"%0A가장 먼저 지을 기둥: "+P[weak]+"%0A%0A병원명:%0A진료과:%0A연락처:%0A";
-  $("mail").href="mailto:01@ideafirst.co.kr?subject="+encodeURIComponent("[설계 상담] 성장 진단 "+tot+"점")+"&body="+body;
+  var note=$("leadDiag");note.textContent="3분 성장 진단 결과("+tot+"점 · "+g+")가 신청서와 함께 전달됩니다.";note.hidden=false;
   $("dq").style.display="none";$("res").classList.add("show");
   $("res").scrollIntoView({behavior:"smooth",block:"start"});
   window.__diag={total:tot,stage:g,pillars:ps,max:pm,weak:weak,rec:r};
@@ -657,6 +662,8 @@ $("saveCard").onclick=function(){
   },"image/png");
 };
 if(navigator.share&&navigator.canShare){$("shareCard").hidden=false;$("shareCard").onclick=function(){$("card").toBlob(function(blob){var f=new File([blob],"growth-diagnosis.png",{type:"image/png"});if(navigator.canShare({files:[f]}))navigator.share({files:[f],title:"우리 병원 성장 진단",text:"아이디어퍼스트 3분 성장 진단 결과"}).catch(function(){})},"image/png")}}
+var goLead=function(e){e.preventDefault();$("lead").scrollIntoView({behavior:"smooth",block:"start"});var first=$("leadForm").hospital;setTimeout(function(){try{first.focus({preventScroll:true})}catch(_){first.focus()}},500)};
+$("mail").onclick=goLead;$("toLead").onclick=goLead;
 var LEAD_ENDPOINT="https://formsubmit.co/ajax/01@ideafirst.co.kr";
 $("leadForm").onsubmit=function(e){
   e.preventDefault();var f=e.target,msg=$("leadMsg"),btn=$("leadBtn");
@@ -673,7 +680,7 @@ $("leadForm").onsubmit=function(e){
   var mail={_subject:"[설계 상담] "+payload.hospital+(payload.total!==undefined?" · 진단 "+payload.total+"점":""),_template:"table",_captcha:"false",_replyto:payload.email,
     "병원명":payload.hospital,"진료과":payload.dept,"성함":payload.name,"연락처":payload.phone,"이메일":na(payload.email),
     "진단 총점":na(payload.total),"성장 단계":na(payload.stage),"브랜드":na(payload.brand),"환자":na(payload.patient),"매출":na(payload.growth),"플랫폼":na(payload.platform),
-    "가장 약한 기둥":na(payload.weak),"추천":na(payload.rec),"신청 페이지":payload.source};
+    "가장 약한 기둥":na(({brand:"브랜드",patient:"환자",growth:"매출",platform:"플랫폼"})[payload.weak]||payload.weak),"추천":na(payload.rec),"신청 페이지":payload.source};
   if(!payload.email)delete mail._replyto;
   fetch(LEAD_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(mail)})
    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(res){if(!res||String(res.success)!=="true")throw 0;msg.className="msg ok";msg.textContent="접수되었습니다. 영업일 1일 내 연락드리겠습니다.";f.reset();btn.disabled=false;try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"lead_submit",diag_score:payload.total})}catch(_){}})
