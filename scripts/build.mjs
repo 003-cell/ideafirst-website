@@ -98,12 +98,35 @@ function withDefaultOgImage(path, html) {
     .replace(/(<meta property="og:url"[^>]*>\n?)/, `$1${tags}`);
 }
 
+// 공식 채널(카카오톡 상담·인스타그램·블로그)을 모든 공개 페이지에 넣는다.
+//  - 푸터에 채널 링크 한 줄
+//  - 화면 오른쪽 아래에 떠 있는 카카오톡 상담 버튼
+// 주소는 site.config.json 의 "channels" 에서 관리한다.
+const CH = config.channels || {};
+function withChannels(path, html) {
+  if (!path.endsWith('.html') || !html.includes('property="og:url"') || html.includes('id="if-channels"')) return html;
+  const ko = /<html[^>]*lang="ko"/.test(html);
+  const ext = 'target="_blank" rel="noopener"';
+  const links = [];
+  if (CH.kakao) links.push(`<a href="${CH.kakao}" ${ext}>${ko ? '카카오톡 상담' : 'KakaoTalk'}</a>`);
+  if (CH.instagram) links.push(`<a href="${CH.instagram}" ${ext}>Instagram</a>`);
+  if (CH.blog) links.push(`<a href="${CH.blog}" ${ext}>${ko ? '블로그' : 'Blog'}</a>`);
+  if (!links.length) return html;
+  const row = `<div class="wrap" id="if-channels" style="display:block;margin-top:18px;padding-bottom:44px;font-size:13px;line-height:1.8;color:#8a8a8a">${ko ? '공식 채널' : 'Channels'} · ${links.join(' · ')}</div>\n`;
+  let out = html.replace(/<\/footer>/, `${row}</footer>`);
+  if (CH.kakao) {
+    const fab = `<a id="if-kakao" href="${CH.kakao}" ${ext} aria-label="${ko ? '카카오톡으로 상담하기' : 'Chat on KakaoTalk'}" style="position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:90;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;background:#FEE500;color:#191919;font:500 14px/1 'Noto Sans KR',sans-serif;text-decoration:none;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.18)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.31 4.6 6.73l-.98 3.6a.4.4 0 0 0 .6.44l4.2-2.8c.52.06 1.04.1 1.58.1 5.52 0 10-3.58 10-8.07C22 6.58 17.52 3 12 3z"/></svg>${ko ? '카카오톡 상담' : 'KakaoTalk'}</a>\n`;
+    out = out.replace(/<\/body>/, `${fab}</body>`);
+  }
+  return out;
+}
+
 const finalText = new Map();
 for (const [p, c] of dist) {
   if (!TEXT_EXT.test(p)) continue;
   if (p.startsWith('naver') && p.endsWith('.html')) continue; // 검색엔진 인증 파일은 원본 그대로
   const src = c === null ? read(p) : c;
-  finalText.set(p, withDefaultOgImage(p, stripExt(stripMarkers(src))));
+  finalText.set(p, withChannels(p, withDefaultOgImage(p, stripExt(stripMarkers(src)))));
 }
 
 // 전체 사이트 링크 검사(최종 결과물 기준)
