@@ -15,6 +15,13 @@
     "instagram": "https://www.instagram.com/ideafirst0/",
     "blog": "https://blog.naver.com/fasthealth"
   },
+  "family": [
+    {"name": "CloudHospital", "ko": "클라우드호스피탈", "url": "https://www.icloudhospital.com/"},
+    {"name": "ANCHOR ONE", "ko": "앵커원", "url": "https://www.anchor-1.kr/"},
+    {"name": "K-LONGEVITY", "ko": "케이롱제비티", "url": "https://www.k-longevity.com/"},
+    {"name": "OBIDOS", "ko": "오비도스", "url": "https://hf.it.kr/"},
+    {"name": "CellStation", "ko": "셀스테이션", "url": "https://ce11station.com/"}
+  ],
   "intlLastmod": "2026-11-28",
   "languages": [
     { "code": "ko", "path": "/" },
