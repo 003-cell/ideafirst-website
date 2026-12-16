@@ -113,7 +113,11 @@ function withChannels(path, html) {
   if (CH.blog) links.push(`<a href="${CH.blog}" ${ext}>${ko ? '블로그' : 'Blog'}</a>`);
   if (!links.length) return html;
   const row = `<div class="wrap" id="if-channels" style="display:block;margin-top:18px;padding-bottom:44px;font-size:13px;line-height:1.8;color:#8a8a8a">${ko ? '공식 채널' : 'Channels'} · ${links.join(' · ')}</div>\n`;
-  let out = html.replace(/<\/footer>/, `${row}</footer>`);
+  const FAM = Array.isArray(config.family) ? config.family : [];
+  const famRow = FAM.length
+    ? `<div class="wrap" id="if-family" style="display:block;margin-top:18px;font-size:13px;line-height:1.8;color:#8a8a8a">${ko ? '사업부' : 'Our businesses'} · ${FAM.map((f) => `<a href="${f.url}" ${ext}>${ko ? `${f.ko} ${f.name}` : f.name}</a>`).join(' · ')}</div>\n`
+    : '';
+  let out = html.replace(/<\/footer>/, `${famRow}${row}</footer>`);
   if (CH.kakao) {
     const fab = `<a id="if-kakao" href="${CH.kakao}" ${ext} aria-label="${ko ? '카카오톡으로 상담하기' : 'Chat on KakaoTalk'}" style="position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:90;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;background:#FEE500;color:#191919;font:500 14px/1 'Noto Sans KR',sans-serif;text-decoration:none;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.18)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.31 4.6 6.73l-.98 3.6a.4.4 0 0 0 .6.44l4.2-2.8c.52.06 1.04.1 1.58.1 5.52 0 10-3.58 10-8.07C22 6.58 17.52 3 12 3z"/></svg>${ko ? '카카오톡 상담' : 'KakaoTalk'}</a>\n`;
     out = out.replace(/<\/body>/, `${fab}</body>`);
