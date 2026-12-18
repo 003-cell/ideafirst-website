@@ -10,6 +10,7 @@ import { planSite } from './pipeline.mjs';
 import { stripMarkers } from './lib/render.mjs';
 import { findBrokenLinks } from './lib/links.mjs';
 import { todayKst, isValidDate } from './lib/util.mjs';
+import { addCeoPages, withCeoNavigation } from './lib/ceo.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -77,6 +78,7 @@ if (plan.scheduled.length) console.log(`   예약(아직 비공개): ${plan.sche
 if (plan.drafts.length) console.log(`   초안(비공개): ${plan.drafts.join(', ')}`);
 if (plan.warnings.length) { console.log('\n⚠️  권장 사항(배포는 가능):'); plan.warnings.forEach((w) => console.log(`  - ${w}`)); }
 if (plan.errors.length) fail(plan.errors);
+addCeoPages(plan, config);
 
 // ---- dist 생성 ----
 const dist = new Map(); // 경로 -> 내용(문자열) 또는 null(그대로 복사)
@@ -131,7 +133,7 @@ for (const [p, c] of dist) {
   if (!TEXT_EXT.test(p)) continue;
   if (p.startsWith('naver') && p.endsWith('.html')) continue; // 검색엔진 인증 파일은 원본 그대로
   const src = c === null ? read(p) : c;
-  finalText.set(p, withChannels(p, withDefaultOgImage(p, stripExt(stripMarkers(src)))));
+  finalText.set(p, withChannels(p, withDefaultOgImage(p, withCeoNavigation(p, stripExt(stripMarkers(src)), config))));
 }
 
 // 전체 사이트 링크 검사(최종 결과물 기준)
