@@ -11,6 +11,7 @@ import { stripMarkers } from './lib/render.mjs';
 import { findBrokenLinks } from './lib/links.mjs';
 import { todayKst, isValidDate } from './lib/util.mjs';
 import { addCeoPages, withCeoNavigation } from './lib/ceo.mjs';
+import { withDailyWord } from './lib/word.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -106,6 +107,8 @@ function withDefaultOgImage(path, html) {
 //  - 화면 오른쪽 아래에 떠 있는 카카오톡 상담 버튼
 // 주소는 site.config.json 의 "channels" 에서 관리한다.
 const CH = config.channels || {};
+// 오늘의 말씀(사명 + 하루 한 절). 파일이 없으면 넣지 않는다.
+const WORD = existsSync(join(ROOT, 'content/daily-word.json')) ? JSON.parse(read('content/daily-word.json')) : null;
 function withChannels(path, html) {
   if (!path.endsWith('.html') || !html.includes('property="og:url"') || html.includes('id="if-channels"')) return html;
   const ko = /<html[^>]*lang="ko"/.test(html);
@@ -133,7 +136,7 @@ for (const [p, c] of dist) {
   if (!TEXT_EXT.test(p)) continue;
   if (p.startsWith('naver') && p.endsWith('.html')) continue; // 검색엔진 인증 파일은 원본 그대로
   const src = c === null ? read(p) : c;
-  finalText.set(p, withChannels(p, withDefaultOgImage(p, withCeoNavigation(p, stripExt(stripMarkers(src)), config))));
+  finalText.set(p, withChannels(p, withDailyWord(p, withDefaultOgImage(p, withCeoNavigation(p, stripExt(stripMarkers(src)), config)), WORD)));
 }
 
 // 전체 사이트 링크 검사(최종 결과물 기준)

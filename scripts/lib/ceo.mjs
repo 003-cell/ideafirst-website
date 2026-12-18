@@ -8,6 +8,14 @@ const PHOTO = '/images/noah-yun.jpg';
 const NAME = 'Noah Yun';
 const KO = '윤제우';
 const SERIES = '윤제우의 글로벌 웰니스 인사이트';
+const TAGLINE = '의료산업의 미래와 병원의 성장 전략';
+const TOPICS = [
+  ['Global Wellness', '글로벌 웰니스 시장과 미래 산업'],
+  ['Hospital Strategy', '병원 경영, MSO, 수익 구조'],
+  ['Global Patient', '해외환자 유치 및 의료관광'],
+  ['AI & GEO', 'AI, 검색 마케팅, 의료 플랫폼'],
+  ['Brand Leadership', '병원 브랜딩 및 리더십']
+];
 const BIO = '아이디어퍼스트 창업자 겸 대표. 브랜드 전략, 병원 경영과 성장, 해외환자 유치, AI 기반 의료 마케팅을 연결하는 비즈니스 전략에 집중합니다.';
 const isAuthor = (html) => /<meta name="author" content="(?:윤제우(?: 대표| 대표이사)?|Noah Yun)">/.test(html);
 
@@ -32,6 +40,13 @@ const style = `
 .ceo-hero .by{margin-top:38px;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
 .ceo-hero .by a{border:1px solid #d2c1a2;padding:12px 19px;text-decoration:none;font-size:15px}
 .ceo-hero .by a:hover{background:#d2c1a2;color:#151e1c}
+.ceo-hero .tagline{font-size:clamp(18px,2.2vw,24px);color:#fff;margin-top:16px;letter-spacing:-.02em}
+.ceo-topics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 clamp(36px,5vw,56px);padding:0;list-style:none}
+.ceo-topics li{background:#fff;padding:20px 18px}
+.ceo-topics b{display:block;font:500 13px/1.4 var(--disp);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.ceo-topics span{font-size:14px;line-height:1.6;color:var(--graphite);word-break:keep-all}
+@media(max-width:900px){.ceo-topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ceo-topics{grid-template-columns:1fr}}
 .ceo-main{padding-top:clamp(42px,6vw,72px)}
 .ceo-main>h2{font-size:clamp(24px,3vw,36px);line-height:1.3;margin-bottom:18px;letter-spacing:-.025em}
 .ceo-main .sub{color:var(--graphite);margin-bottom:26px;font-size:16px}
@@ -82,8 +97,8 @@ export function addCeoPages(plan,cfg) {
   const listLd={'@type':'ItemList',itemListElement:entries.map((e,i)=>({'@type':'ListItem',position:i+1,name:e.title,url:cfg.siteUrl+pagePath(cfg,e.slug)}))};
   const collection={'@type':'CollectionPage','@id':cfg.siteUrl+CEO+'#collection',name:SERIES,url:cfg.siteUrl+CEO,inLanguage:'ko',description:'글로벌 의료시장과 웰니스 산업의 변화를 읽는 윤제우의 경영 인사이트',author:{'@id':p['@id']},mainEntity:listLd};
   plan.pages['ceo-column/index.html']=shell(cfg,{path:CEO,title:SERIES,description:'아이디어퍼스트 윤제우 창업자의 글로벌 웰니스, 병원 성장전략, 해외환자 유치, AI와 GEO에 관한 CEO 컬럼.',ld:[p,collection],body:`
-<section class="ceo-hero"><div class="wrap"><div class="eyebrow">NOAH YUN · FOUNDER’S PERSPECTIVE</div><h1>${SERIES}</h1><p>의료의 미래를 읽고, 병원의 성장 전략을 설계합니다. 글로벌 의료시장의 변화와 병원 경영자가 고민해야 할 질문을 함께 탐구합니다.</p><div class="by"><strong>Noah Yun · 윤제우</strong><a href="${AUTHOR}">필자 소개</a></div></div></section>
-<section class="wrap ceo-main" aria-label="CEO 컬럼 목록"><h2>최신 CEO 컬럼</h2><p class="sub">의료경영 · 글로벌 웰니스 · AI · 브랜드 전략</p>${posts(entries,cfg)}</section>`});
+<section class="ceo-hero"><div class="wrap"><div class="eyebrow">CEO COLUMN · NOAH YUN</div><h1>${SERIES}</h1><p class="tagline">${TAGLINE}</p><p>의료의 미래를 읽고, 병원의 성장 전략을 설계합니다. 글로벌 의료시장의 변화와 병원 경영자가 고민해야 할 질문을 매일 한 편씩 탐구합니다.</p><div class="by"><strong>By Noah Yun · Founder, IDEAFIRST</strong><a href="${AUTHOR}">필자 소개</a></div></div></section>
+<section class="wrap ceo-main" aria-label="CEO 컬럼 목록"><ul class="ceo-topics" aria-label="다루는 주제">${TOPICS.map(([en,ko])=>`<li><b>${escText(en)}</b><span>${escText(ko)}</span></li>`).join('')}</ul><h2>최신 CEO 컬럼</h2><p class="sub">매일 한 편 · 월 병원 경영전략 · 화 해외환자 · 수 AI와 GEO · 목 글로벌 웰니스 · 금 병원 브랜딩 · 토 글로벌 사례 · 일 경영철학</p>${posts(entries,cfg)}</section>`});
   const page={'@type':'ProfilePage','@id':cfg.siteUrl+AUTHOR+'#profile',name:'윤제우 Noah Yun | 아이디어퍼스트',url:cfg.siteUrl+AUTHOR,mainEntity:{'@id':p['@id']},inLanguage:'ko'};
   plan.pages['author/noah-yun/index.html']=shell(cfg,{path:AUTHOR,title:'윤제우 Noah Yun | 글로벌 웰니스 비즈니스 전략',description:BIO,ld:[p,page],body:`
 <section class="ceo-hero"><div class="wrap"><div class="eyebrow">FOUNDER &amp; CEO · IDEAFIRST</div><h1>윤제우 Noah Yun</h1><p>글로벌 웰니스 비즈니스 전략과 병원의 지속 가능한 성장 구조를 연구하고 설계합니다.</p><div class="by"><a href="${CEO}">CEO 컬럼 읽기</a></div></div></section>
