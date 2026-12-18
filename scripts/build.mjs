@@ -18,7 +18,8 @@ const CHECK_ONLY = process.argv.includes('--check');
 // dist(실제 홈페이지)에 넣지 않는 것들: 개발용 파일, 문서, 원본 글
 const EXCLUDE_TOP = new Set([
   'scripts', 'tests', 'content', 'docs', 'dist', 'node_modules', '.git', '.github',
-  'AGENTS.md', 'README.md', 'package.json', 'package-lock.json', 'site.config.json', 'wrangler.toml'
+  'AGENTS.md', 'README.md', 'package.json', 'package-lock.json', 'site.config.json', 'wrangler.toml',
+  'worker', 'schema.sql'
 ]);
 const TEXT_EXT = /\.(html|xml|txt)$/;
 

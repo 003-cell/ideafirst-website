@@ -2,6 +2,7 @@
 # 이 파일은 빌드 시 dist/ 에 복사되지 않습니다(scripts/build.mjs 제외 목록에 포함).
 name = "ideafirst-website"
 compatibility_date = "2026-12-01"
+main = "worker/index.js"
 
 # 정식 주소(www.ideafirst.co.kr)만 공개합니다.
 # workers.dev 임시 주소를 켜 두면 같은 내용의 사이트가 두 곳에 생겨 검색엔진이 중복으로 봅니다.
@@ -10,4 +11,13 @@ preview_urls = false
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
 not_found_handling = "404-page"
+# /api/* 요청만 Worker가 먼저 처리(리드 저장), 나머지는 정적 자산을 그대로 서빙
+run_worker_first = ["/api/*"]
+
+# 상담 리드 저장용 D1
+[[d1_databases]]
+binding = "DB"
+database_name = "ideafirst-leads"
+database_id = "7a19a00e-5497-4369-9634-0c144bd5fc9c"
