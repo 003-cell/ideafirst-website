@@ -8,8 +8,6 @@ const PHOTO = '/images/noah-yun.jpg';
 const NAME = 'Noah Yun';
 const KO = '윤제우';
 const SERIES = '윤제우의 글로벌 웰니스 인사이트';
-const JOURNAL = 'IDEAFIRST JOURNAL';
-const JOURNAL_SUB = 'The Wellness Perspective';
 const TAGLINE = '의료산업의 미래와 병원의 성장 전략';
 const TOPICS = [
   ['Global Wellness', '글로벌 웰니스 시장과 미래 산업'],
@@ -97,9 +95,9 @@ export function addCeoPages(plan,cfg) {
   const entries=plan.entries.filter(e=>isAuthor(plan.pages['columns/'+e.slug+'.html']||''));
   const p=profile(cfg);
   const listLd={'@type':'ItemList',itemListElement:entries.map((e,i)=>({'@type':'ListItem',position:i+1,name:e.title,url:cfg.siteUrl+pagePath(cfg,e.slug)}))};
-  const collection={'@type':'CollectionPage','@id':cfg.siteUrl+CEO+'#collection',name:JOURNAL+' — '+SERIES,alternateName:JOURNAL_SUB,url:cfg.siteUrl+CEO,inLanguage:'ko',description:'글로벌 의료시장과 웰니스 산업의 변화를 읽는 윤제우의 경영 인사이트',author:{'@id':p['@id']},mainEntity:listLd};
+  const collection={'@type':'CollectionPage','@id':cfg.siteUrl+CEO+'#collection',name:SERIES,url:cfg.siteUrl+CEO,inLanguage:'ko',description:'글로벌 의료시장과 웰니스 산업의 변화를 읽는 윤제우의 경영 인사이트',author:{'@id':p['@id']},mainEntity:listLd};
   plan.pages['ceo-column/index.html']=shell(cfg,{path:CEO,title:SERIES,description:'아이디어퍼스트 윤제우 창업자의 글로벌 웰니스, 병원 성장전략, 해외환자 유치, AI와 GEO에 관한 CEO 컬럼.',ld:[p,collection],body:`
-<section class="ceo-hero"><div class="wrap"><div class="eyebrow">${JOURNAL} · ${JOURNAL_SUB.toUpperCase()}</div><h1>${SERIES}</h1><p class="tagline">${TAGLINE}</p><p>의료의 미래를 읽고, 병원의 성장 전략을 설계합니다. 글로벌 의료시장의 변화와 병원 경영자가 고민해야 할 질문을 매일 한 편씩 탐구합니다.</p><div class="by"><strong>By Noah Yun · Founder, IDEAFIRST</strong><a href="${AUTHOR}">필자 소개</a></div></div></section>
+<section class="ceo-hero"><div class="wrap"><div class="eyebrow">CEO COLUMN · NOAH YUN</div><h1>${SERIES}</h1><p class="tagline">${TAGLINE}</p><p>의료의 미래를 읽고, 병원의 성장 전략을 설계합니다. 글로벌 의료시장의 변화와 병원 경영자가 고민해야 할 질문을 매일 한 편씩 탐구합니다.</p><div class="by"><strong>By Noah Yun · Founder, IDEAFIRST</strong><a href="${AUTHOR}">필자 소개</a></div></div></section>
 <section class="wrap ceo-main" aria-label="CEO 컬럼 목록"><ul class="ceo-topics" aria-label="다루는 주제">${TOPICS.map(([en,ko])=>`<li><b>${escText(en)}</b><span>${escText(ko)}</span></li>`).join('')}</ul><h2>최신 CEO 컬럼</h2><p class="sub">매일 한 편 · 월 병원 경영전략 · 화 해외환자 · 수 AI와 GEO · 목 글로벌 웰니스 · 금 병원 브랜딩 · 토 글로벌 사례 · 일 경영철학</p>${posts(entries,cfg)}</section>`});
   const page={'@type':'ProfilePage','@id':cfg.siteUrl+AUTHOR+'#profile',name:'윤제우 Noah Yun | 아이디어퍼스트',url:cfg.siteUrl+AUTHOR,mainEntity:{'@id':p['@id']},inLanguage:'ko'};
   plan.pages['author/noah-yun/index.html']=shell(cfg,{path:AUTHOR,title:'윤제우 Noah Yun | 글로벌 웰니스 비즈니스 전략',description:BIO,ld:[p,page],body:`
