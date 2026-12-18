@@ -7,14 +7,14 @@ const AUTHOR = '/author/noah-yun/';
 const NAME = 'Noah Yun';
 const KO = '윤제우';
 const SERIES = '윤제우의 글로벌 웰니스 인사이트';
-const BIO = '아이디어퍼스트 창업자 겸 최고전략책임자(CSO). 브랜드 전략, 병원 경영과 성장, 해외환자 유치, AI 기반 의료 마케팅을 연결하는 비즈니스 전략에 집중합니다.';
+const BIO = '아이디어퍼스트 창업자 겸 대표. 브랜드 전략, 병원 경영과 성장, 해외환자 유치, AI 기반 의료 마케팅을 연결하는 비즈니스 전략에 집중합니다.';
 const isAuthor = (html) => /<meta name="author" content="(?:윤제우(?: 대표| 대표이사)?|Noah Yun)">/.test(html);
 
 function profile(cfg) {
   const authorUrl = cfg.siteUrl + AUTHOR;
   return {
     '@type': 'Person', '@id': authorUrl + '#person', name: NAME, alternateName: KO,
-    url: authorUrl, jobTitle: 'Founder & Chief Strategy Officer',
+    url: authorUrl, jobTitle: 'Founder & CEO',
     worksFor: { '@type': 'Organization', name: cfg.publisherName, url: cfg.siteUrl + '/' },
     description: BIO,
     knowsAbout: ['병원 성장전략', '글로벌 웰니스 비즈니스', '병원 브랜딩', '해외환자 유치', 'AI 의료 마케팅']
@@ -84,13 +84,13 @@ export function addCeoPages(plan,cfg) {
 <section class="wrap ceo-main" aria-label="CEO 컬럼 목록"><h2>최신 CEO 컬럼</h2><p class="sub">의료경영 · 글로벌 웰니스 · AI · 브랜드 전략</p>${posts(entries,cfg)}</section>`});
   const page={'@type':'ProfilePage','@id':cfg.siteUrl+AUTHOR+'#profile',name:'윤제우 Noah Yun | 아이디어퍼스트',url:cfg.siteUrl+AUTHOR,mainEntity:{'@id':p['@id']},inLanguage:'ko'};
   plan.pages['author/noah-yun/index.html']=shell(cfg,{path:AUTHOR,title:'윤제우 Noah Yun | 글로벌 웰니스 비즈니스 전략',description:BIO,ld:[p,page],body:`
-<section class="ceo-hero"><div class="wrap"><div class="eyebrow">FOUNDER &amp; CSO · IDEAFIRST</div><h1>윤제우 Noah Yun</h1><p>글로벌 웰니스 비즈니스 전략과 병원의 지속 가능한 성장 구조를 연구하고 설계합니다.</p><div class="by"><a href="${CEO}">CEO 컬럼 읽기</a></div></div></section>
-<section class="wrap ceo-main"><div class="ceo-profile-grid"><div class="ceo-namecard"><h2>윤제우</h2><p>Noah Yun</p><p>Founder &amp; Chief Strategy Officer<br>IDEAFIRST</p></div><div><h3>전문 분야</h3><p>${BIO}</p><ul><li>병원 경영 및 성장전략</li><li>브랜드 전략과 의료기관의 환자 경험</li><li>글로벌 의료관광 및 해외환자 유치</li><li>AI 검색·GEO와 의료 마케팅</li></ul><p lang="en">Noah Yun is the founder and Chief Strategy Officer of IDEAFIRST, focusing on healthcare business strategy, clinic branding, international patient acquisition and AI-enabled marketing.</p><a class="ceo-link" href="/#contact">아이디어퍼스트에 문의하기</a></div></div><h2>윤제우의 컬럼</h2>${posts(entries,cfg)}</section>`});
+<section class="ceo-hero"><div class="wrap"><div class="eyebrow">FOUNDER &amp; CEO · IDEAFIRST</div><h1>윤제우 Noah Yun</h1><p>글로벌 웰니스 비즈니스 전략과 병원의 지속 가능한 성장 구조를 연구하고 설계합니다.</p><div class="by"><a href="${CEO}">CEO 컬럼 읽기</a></div></div></section>
+<section class="wrap ceo-main"><div class="ceo-profile-grid"><div class="ceo-namecard"><h2>윤제우</h2><p>Noah Yun</p><p>대표 · Founder &amp; CEO<br>IDEAFIRST</p></div><div><h3>전문 분야</h3><p>${BIO}</p><ul><li>병원 경영 및 성장전략</li><li>브랜드 전략과 의료기관의 환자 경험</li><li>글로벌 의료관광 및 해외환자 유치</li><li>AI 검색·GEO와 의료 마케팅</li></ul><p lang="en">Noah Yun is the founder and CEO of IDEAFIRST, focusing on healthcare business strategy, clinic branding, international patient acquisition and AI-enabled marketing.</p><a class="ceo-link" href="/#contact">아이디어퍼스트에 문의하기</a></div></div><h2>윤제우의 컬럼</h2>${posts(entries,cfg)}</section>`});
   const sitemap=plan.outputs['sitemap.xml'];
   const latest=entries.reduce((v,e)=>e.lastmod>v?e.lastmod:v,'');
   const date=latest?`<lastmod>${latest}</lastmod>`:'';
   plan.outputs['sitemap.xml']=sitemap.replace('</urlset>',`  <url><loc>${cfg.siteUrl+CEO}</loc>${date}<priority>0.9</priority></url>\n  <url><loc>${cfg.siteUrl+AUTHOR}</loc><priority>0.8</priority></url>\n</urlset>`);
-  plan.outputs['llms.txt']=plan.outputs['llms.txt'].replace('## International pages',`- [CEO 컬럼: ${SERIES}](${cfg.siteUrl+CEO}): 윤제우의 공개 기고문\n- [윤제우 (Noah Yun) 필자 소개](${cfg.siteUrl+AUTHOR}): IDEAFIRST 창업자 및 최고전략책임자\n\n## International pages`);
+  plan.outputs['llms.txt']=plan.outputs['llms.txt'].replace('## International pages',`- [CEO 컬럼: ${SERIES}](${cfg.siteUrl+CEO}): 윤제우의 공개 기고문\n- [윤제우 (Noah Yun) 필자 소개](${cfg.siteUrl+AUTHOR}): IDEAFIRST 창업자 겸 대표\n\n## International pages`);
   return plan;
 }
 
