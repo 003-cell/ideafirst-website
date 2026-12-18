@@ -42,7 +42,9 @@
     "compliance": { "ko": "컴플라이언스", "en": "COMPLIANCE" },
     "geo": { "ko": "AI 검색 · GEO", "en": "AI SEARCH" },
     "local": { "ko": "지역 검색", "en": "LOCAL SEARCH" },
-    "overseas": { "ko": "해외환자", "en": "GLOBAL PATIENTS" }
+    "overseas": { "ko": "해외환자", "en": "GLOBAL PATIENTS" },
+    "wellness": { "ko": "글로벌 웰니스", "en": "GLOBAL WELLNESS" },
+    "leadership": { "ko": "리더십", "en": "LEADERSHIP" }
   },
   "defaultDisclaimer": "본 컬럼은 일반 정보 제공 목적이며 특정 성과를 보장하지 않습니다. 의료법·제도 관련 내용은 게시 시점 기준이므로 실제 적용 전 최신 법령과 전문가 검토를 거치세요. 작성일 {date} 기준.",
   "defaultCta": {
