@@ -8,7 +8,7 @@ tags:
   - 빙 웹마스터 도구
   - 병원 홈페이지
   - GEO
-summary: AI 인용 횟수는 무료 도구로 볼 수 있습니다. 다만 범위는 코파일럿과 빙입니다.
+summary: AI 인용 횟수는 빙 웹마스터 도구에서 봅니다. 범위는 코파일럿과 빙입니다.
 ---
 <aside class="tldr" aria-label="핵심 요약">
   <h2>KEY TAKEAWAYS</h2>
